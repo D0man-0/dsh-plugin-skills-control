@@ -80,25 +80,20 @@ async function mutate(body) {
   assert.equal(response.status, 200, JSON.stringify(data))
   return data
 }
-async function readState() {
-  const response = await stateRoute.fetch(new Request('http://local/api/skills-control/state'))
-  return response.json()
-}
-
 let state = await mutate({ op: 'createPack', name: 'Office' })
 assert.equal(state.packs.length, 1)
 assert.equal(state.packs[0].id, 'office')
 assert.equal(state.packs[0].name, 'Office')
 
-state = await mutate({ op: 'assignSkill', skill: 'office-docx', id: 'office' })
+await mutate({ op: 'assignSkill', skill: 'office-docx', id: 'office' })
 state = await mutate({ op: 'assignSkill', skill: 'spread', id: 'office' })
 assert.deepEqual(state.packs[0].skills, ['office-docx', 'spread'])
 
 state = await mutate({ op: 'createPack', name: 'Tools' })
 const toolsId = state.packs.find(pack => pack.name === 'Tools').id
-state = await mutate({ op: 'assignSkill', skill: 'alpha', id: toolsId })
-state = await mutate({ op: 'pinPack', id: 'office', pinned: true })
-state = await mutate({ op: 'pinSkill', skill: 'beta', pinned: true })
+await mutate({ op: 'assignSkill', skill: 'alpha', id: toolsId })
+await mutate({ op: 'pinPack', id: 'office', pinned: true })
+await mutate({ op: 'pinSkill', skill: 'beta', pinned: true })
 state = await mutate({ op: 'hideSkill', skill: 'gamma', hidden: true })
 assert.equal(state.packs.find(pack => pack.id === 'office').pinned, true)
 assert.deepEqual(state.pinnedSkills, ['beta'])
@@ -108,7 +103,7 @@ assert.deepEqual(state.hiddenSkills, ['gamma'])
 state = await mutate({ op: 'assignSkill', skill: 'office-docx', id: toolsId })
 assert.deepEqual(state.packs.find(pack => pack.id === 'office').skills, ['spread'])
 assert.deepEqual(state.packs.find(pack => pack.id === toolsId).skills, ['alpha', 'office-docx'])
-state = await mutate({ op: 'assignSkill', skill: 'office-docx', id: 'office' })
+await mutate({ op: 'assignSkill', skill: 'office-docx', id: 'office' })
 state = await mutate({ op: 'assignSkill', skill: 'alpha', id: toolsId })
 assert.deepEqual(state.packs.find(pack => pack.id === 'office').skills, ['spread', 'office-docx'])
 assert.deepEqual(state.packs.find(pack => pack.id === toolsId).skills, ['alpha'])
@@ -269,7 +264,7 @@ const signal = new AbortController().signal
 // Existing source is decorated at apply time.
 {
   const source = createSkillSource()
-  const { ctx, raw, registeredSlots, clientDisposers } = createClientCtx([source])
+  const { ctx, registeredSlots, clientDisposers } = createClientCtx([source])
   plugin.apply(ctx)
   assert.ok(registeredSlots.some(entry => entry.spec.name === 'conversation.input.left'))
   assert.ok(registeredSlots.some(entry => entry.spec.name === 'shell.overlay'))
