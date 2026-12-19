@@ -9,13 +9,19 @@
 </p>
 
 <p align="center">
+  <strong>English</strong> | <a href="README.ru.md">Русский</a>
+</p>
+
+<p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License: MIT"></a>
   <a href="https://github.com/D0man-0/dsh-plugin-skills-control/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/D0man-0/dsh-plugin-skills-control/ci.yml?style=flat-square&label=CI" alt="CI status"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A520-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 20 or newer">
   <img src="https://img.shields.io/badge/DeepSeek%20Harness-plugin-4c8bf5?style=flat-square" alt="DeepSeek Harness plugin">
 </p>
 
-[Features](#features) • [Installation](#installation) • [Usage](#usage) • [How it works](#how-it-works) • [Development](#development) • [Limitations](#limitations)
+<p align="center">
+  <a href="#features">Features</a> • <a href="#installation">Installation</a> • <a href="#usage">Usage</a> • <a href="#how-it-works">How it works</a> • <a href="#development">Development</a> • <a href="#limitations">Limitations</a>
+</p>
 
 Skill control adds organization to the skill picker that opens when you type `/` in a DeepSeek Harness chat. Group skills into compact folder-like packs, pin the ones you use most, and keep selected skills out of the agent's catalog and `skill` tool while leaving them available to you.
 
