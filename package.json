@@ -1,0 +1,62 @@
+{
+  "name": "dsh-plugin-skills-control",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Skill packs, pinning, and agent visibility controls for the / skill picker.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/D0man-0/dsh-plugin-skills-control.git"
+  },
+  "homepage": "https://github.com/D0man-0/dsh-plugin-skills-control#readme",
+  "bugs": {
+    "url": "https://github.com/D0man-0/dsh-plugin-skills-control/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "skills",
+    "slash-commands"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check client.js",
+    "test": "node test/run-tests.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-input-trigger",
+        "@deepseek-ai/dsh-client-ui-skill",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-ui-commands",
+        "@deepseek-ai/dsh-client-ui-renderer"
+      ]
+    }
+  }
+}

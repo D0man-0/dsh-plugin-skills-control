@@ -1,0 +1,4 @@
+# Skill packs, pinning, and agent visibility controls for the / skill picker.
+- insert:
+    - id: skills-control
+      name: 'dsh-plugin-skills-control'

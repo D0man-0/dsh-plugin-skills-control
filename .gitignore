@@ -1,0 +1,16 @@
+# Dependencies and package-manager state
+node_modules/
+.pnpm-store/
+
+# Logs and locally persisted state
+*.log
+npm-debug.log*
+pnpm-debug.log*
+state.json
+*.tmp
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

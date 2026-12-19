@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Skill control",
+    "description": "Groups skills into collapsible packs in the / picker, pins packs and skills, and hides chosen skills from the agent while keeping them user-invocable.",
+    "detail": "docs/DETAIL.md"
+  }
+}
